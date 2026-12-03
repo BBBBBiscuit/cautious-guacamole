@@ -85,12 +85,40 @@ function renderCards() {
   countEl.textContent = `当前显示 ${shown.length} 个项目`;
 }
 
+const THEME_KEY = 'theme';
+
+function readTheme() {
+  // localStorage 在隐私模式、被策略阻止或配额满时会抛异常，必须包住
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (err) {
+    console.warn('localStorage 不可用，使用默认主题', err);
+    return null;
+  }
+}
+
+function saveTheme(dark) {
+  try {
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+  } catch (err) {
+    console.warn('主题选择无法保存，仅本次会话生效', err);
+  }
+}
+
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  themeBtn.textContent = dark ? '切换浅色' : '切换深色';
+}
+
 function initTheme() {
-  // 第一版：仅当次会话内切换，不做持久化（G2 中再补）
+  if (readTheme() === 'dark') {
+    applyTheme(true);
+  }
   themeBtn.addEventListener('click', () => {
-    const dark = document.body.classList.toggle('dark');
-    themeBtn.setAttribute('aria-pressed', String(dark));
-    themeBtn.textContent = dark ? '切换浅色' : '切换深色';
+    const dark = !document.body.classList.contains('dark');
+    applyTheme(dark);
+    saveTheme(dark);
   });
 }
 
