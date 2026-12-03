@@ -20,6 +20,7 @@ body.dark {
 
 body {
   margin: 0;
+  overflow-wrap: break-word;
   background: var(--bg);
   color: var(--fg);
   font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
@@ -63,7 +64,8 @@ body {
   gap: 16px;
   margin: 0;
   padding: 0;
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   flex-wrap: wrap;
 }
 
@@ -146,6 +148,8 @@ h2 { font-size: 20px; margin: 0 0 16px; }
 
 .card .meta {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 6px;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
@@ -186,3 +190,5 @@ a { color: var(--accent); }
   .cards { grid-template-columns: 1fr; }
   .brand { width: 100%; }
 }
+
+img { max-width: 100%; height: auto; }
