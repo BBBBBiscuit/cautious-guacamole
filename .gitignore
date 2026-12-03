@@ -22,3 +22,6 @@ Thumbs.db
 *.log
 *.tmp
 ~$*
+
+# 本地预览截图（不入库）
+assets/预览_新内容.png

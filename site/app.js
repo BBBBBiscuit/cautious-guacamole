@@ -60,11 +60,11 @@ function renderCards() {
     cat.textContent = p.category;
     meta.appendChild(cat);
 
-    if (p.demo) {
-      const demo = document.createElement('span');
-      demo.className = 'badge demo-badge';
-      demo.textContent = '演示内容';
-      meta.appendChild(demo);
+    if (p.status) {
+      const st = document.createElement('span');
+      st.className = 'badge' + (p.status === '构想中' ? ' demo-badge' : '');
+      st.textContent = p.status;
+      meta.appendChild(st);
     }
 
     const link = document.createElement('a');

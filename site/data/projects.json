@@ -1,47 +1,40 @@
 {
-  "categories": ["嵌入式", "建模", "工具", "设计"],
+  "categories": ["编程", "硬件", "建模", "前端"],
   "projects": [
     {
-      "name": "深蓝一轮考核题库实现",
-      "summary": "用 C++ 与 Python 完成电控组第一轮 A1—C4 共 11 道编程题，包含输入解析、边界处理与自测脚本。",
-      "category": "嵌入式",
+      "name": "深蓝电控组第一轮考核题实现",
+      "summary": "C 语言 4 题（分段计费、整数反转与回文、矩阵转置与边界和、单词记录与函数接口）、Python 4 题（时钟推进、批次合并、密码规则校验、CSV 数据检查），另完成扫雷数字、区间不冲突、最少硬币、迷宫最短路等算法题。每题配 run_tests.bat 与多组边界输入用例。",
+      "category": "编程",
       "link": null,
-      "demo": true
+      "status": "已完成"
     },
     {
-      "name": "机械零件三视图建模",
-      "summary": "使用 SolidWorks 完成支架类零件的三维建模与工程图出图，含尺寸标注与剖视图。",
+      "name": "个人项目主页",
+      "summary": "原生 HTML/CSS/JavaScript 实现的单页站点，包含导航、简介、技能、项目筛选与深浅色主题；数据与渲染逻辑分离，主题选择写入 localStorage 并做不可用时的降级处理。本站即该项目。",
+      "category": "前端",
+      "link": "https://github.com/BBBBBiscuit/cautious-guacamole",
+      "status": "已完成"
+    },
+    {
+      "name": "零件三维建模与工程图",
+      "summary": "使用 SolidWorks 完成零件建模与二维工程图出图，练习基准选择、草图约束、尺寸标注与剖视图表达。",
       "category": "建模",
       "link": null,
-      "demo": true
+      "status": "练习"
     },
     {
-      "name": "会话存档导出工具",
-      "summary": "把本地 AI 会话的压缩事件流解压、转成可读的 Markdown，附图片资源与交接说明。",
-      "category": "工具",
+      "name": "老游戏兼容性修复",
+      "summary": "在 Windows 10 上让一款老游戏正常运行：排查兼容性设置、修改注册表项与游戏配置文件，逐项验证问题来源。这件事是开始折腾各种电子设备的起点。",
+      "category": "编程",
       "link": null,
-      "demo": true
+      "status": "已完成"
     },
     {
-      "name": "个人主机装机方案",
-      "summary": "2021 年自主选型并组装的主机，负责散热风道规划、走线与系统部署。",
-      "category": "嵌入式",
+      "name": "主机装配与故障排查",
+      "summary": "先后装配数台主机，负责选型、散热风道规划、走线与系统部署；日常承担同学设备的故障排查与升级建议。",
+      "category": "硬件",
       "link": null,
-      "demo": true
-    },
-    {
-      "name": "宿舍文明公约海报",
-      "summary": "用 GIMP 完成 A3 尺寸海报排版，含中文字体处理与印刷出血设置。",
-      "category": "设计",
-      "link": null,
-      "demo": true
-    },
-    {
-      "name": "课程实验数据整理脚本",
-      "summary": "用 Python 批量读取实验记录表格，清洗后生成汇总图与报告初稿。",
-      "category": "工具",
-      "link": null,
-      "demo": true
+      "status": "长期"
     }
   ]
 }
