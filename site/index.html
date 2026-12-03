@@ -27,7 +27,7 @@
     <section id="about" class="section">
       <h1>你好，我是杨琦</h1>
       <p>郑州大学 2026 级能源与动力工程，陕西西安人。从小学到高中一直做班里的电教委员，装过几台主机，也拆坏过不少东西。</p>
-      <p>真正把我带进这一行的是初中那件事：想在旧电脑上跑一款老游戏，折腾兼容性、改注册表、改配置文件，最后跑起来的时候，我发现让我着迷的是「把问题查明白」这件事本身，而不是游戏。</p>
+      <p>初中为了在旧电脑上跑一款老游戏，折腾兼容性、改注册表、改配置文件，最后跑起来了。那之后发现真正有意思的是查清楚问题在哪，不是游戏本身。</p>
       <p>现在在学 C 与 Python，也在用 SolidWorks 出图，想往电控方向走。</p>
     </section>
 
@@ -53,12 +53,12 @@
 
     <section id="process" class="section">
       <h2>这个页面是怎么做出来的</h2>
-      <p class="hint">页面借助 AI 生成，但每一处改动都由我在浏览器里验证过。这里如实写下分工。</p>
+      <p class="hint">页面借助 AI 生成，改动都在浏览器里验证过。这里写清分工。</p>
       <ol class="log">
-        <li><strong>先定规格，再动手</strong>：我写清六类信息——目标、环境、文件位置、功能范围、约束、验收方式，才让 AI 开始写。</li>
+        <li><strong>先定规格</strong>：目标、环境、文件位置、功能范围、约束、验收方式六项写清楚，再让 AI 动手。</li>
         <li><strong>AI 出第一版</strong>：页面结构、样式、数据渲染与分类筛选，一次生成。</li>
-        <li><strong>我验证并挑错</strong>：双击 index.html 打开时项目列表是空的，控制台报 origin 'null' 被 CORS 拦截；换成 python -m http.server 才正常，这条已写进 README。</li>
-        <li><strong>AI 改，我复核</strong>：主题选择用 try/catch 包住 localStorage；360px 下卡片底部的信息行不换行会把整页撑宽，是我量了 scrollWidth 才发现的。</li>
+        <li><strong>验证与挑错</strong>：双击 index.html 打开时项目列表为空，控制台报 origin 'null' 被 CORS 拦截；换成 python -m http.server 后正常，这条已写进 README。</li>
+        <li><strong>复核</strong>：主题选择用 try/catch 包住 localStorage；360px 下卡片底部信息行不换行会把整页撑宽，靠量 scrollWidth 才发现。</li>
       </ol>
       <p class="hint">完整记录见仓库 docs/AI协作记录.md 与 docs/测试记录.md。</p>
     </section>
