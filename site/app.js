@@ -1,0 +1,109 @@
+// 数据与展示逻辑分离：项目数据来自 data/projects.json
+const state = {
+  projects: [],
+  categories: [],
+  current: '全部',
+};
+
+const listEl = document.getElementById('project-list');
+const filterEl = document.getElementById('filters');
+const countEl = document.getElementById('project-count');
+const themeBtn = document.getElementById('theme-toggle');
+
+async function loadProjects() {
+  const res = await fetch('./data/projects.json');
+  if (!res.ok) throw new Error('加载 projects.json 失败：HTTP ' + res.status);
+  const data = await res.json();
+  state.projects = data.projects;
+  state.categories = data.categories;
+}
+
+function renderFilters() {
+  const all = ['全部', ...state.categories];
+  filterEl.innerHTML = '';
+  all.forEach((cat) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn';
+    btn.textContent = cat;
+    btn.setAttribute('aria-pressed', String(cat === state.current));
+    btn.addEventListener('click', () => {
+      state.current = cat;
+      renderFilters();
+      renderCards();
+    });
+    filterEl.appendChild(btn);
+  });
+}
+
+function renderCards() {
+  const shown = state.current === '全部'
+    ? state.projects
+    : state.projects.filter((p) => p.category === state.current);
+
+  listEl.innerHTML = '';
+  shown.forEach((p) => {
+    const li = document.createElement('li');
+    li.className = 'card';
+
+    const h3 = document.createElement('h3');
+    h3.textContent = p.name;
+
+    const desc = document.createElement('p');
+    desc.textContent = p.summary;
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+
+    const cat = document.createElement('span');
+    cat.className = 'badge';
+    cat.textContent = p.category;
+    meta.appendChild(cat);
+
+    if (p.demo) {
+      const demo = document.createElement('span');
+      demo.className = 'badge demo-badge';
+      demo.textContent = '演示内容';
+      meta.appendChild(demo);
+    }
+
+    const link = document.createElement('a');
+    if (p.link) {
+      link.href = p.link;
+      link.textContent = '查看';
+    } else {
+      link.textContent = '暂无链接';
+      link.setAttribute('aria-disabled', 'true');
+      link.className = 'muted';
+    }
+    meta.appendChild(link);
+
+    li.append(h3, desc, meta);
+    listEl.appendChild(li);
+  });
+
+  countEl.textContent = `当前显示 ${shown.length} 个项目`;
+}
+
+function initTheme() {
+  // 第一版：仅当次会话内切换，不做持久化（G2 中再补）
+  themeBtn.addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark');
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? '切换浅色' : '切换深色';
+  });
+}
+
+async function main() {
+  initTheme();
+  try {
+    await loadProjects();
+    renderFilters();
+    renderCards();
+  } catch (err) {
+    countEl.textContent = '项目数据加载失败：' + err.message;
+    console.error(err);
+  }
+}
+
+main();

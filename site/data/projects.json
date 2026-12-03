@@ -1,0 +1,47 @@
+{
+  "categories": ["嵌入式", "建模", "工具", "设计"],
+  "projects": [
+    {
+      "name": "深蓝一轮考核题库实现",
+      "summary": "用 C++ 与 Python 完成电控组第一轮 A1—C4 共 11 道编程题，包含输入解析、边界处理与自测脚本。",
+      "category": "嵌入式",
+      "link": null,
+      "demo": true
+    },
+    {
+      "name": "机械零件三视图建模",
+      "summary": "使用 SolidWorks 完成支架类零件的三维建模与工程图出图，含尺寸标注与剖视图。",
+      "category": "建模",
+      "link": null,
+      "demo": true
+    },
+    {
+      "name": "会话存档导出工具",
+      "summary": "把本地 AI 会话的压缩事件流解压、转成可读的 Markdown，附图片资源与交接说明。",
+      "category": "工具",
+      "link": null,
+      "demo": true
+    },
+    {
+      "name": "个人主机装机方案",
+      "summary": "2021 年自主选型并组装的主机，负责散热风道规划、走线与系统部署。",
+      "category": "嵌入式",
+      "link": null,
+      "demo": true
+    },
+    {
+      "name": "宿舍文明公约海报",
+      "summary": "用 GIMP 完成 A3 尺寸海报排版，含中文字体处理与印刷出血设置。",
+      "category": "设计",
+      "link": null,
+      "demo": true
+    },
+    {
+      "name": "课程实验数据整理脚本",
+      "summary": "用 Python 批量读取实验记录表格，清洗后生成汇总图与报告初稿。",
+      "category": "工具",
+      "link": null,
+      "demo": true
+    }
+  ]
+}
