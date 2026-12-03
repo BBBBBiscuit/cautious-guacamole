@@ -192,3 +192,12 @@ a { color: var(--accent); }
 }
 
 img { max-width: 100%; height: auto; }
+
+.log {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+.log li { font-size: 15px; line-height: 1.75; }
+.log strong { color: var(--accent); }

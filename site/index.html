@@ -16,6 +16,7 @@
         <li><a href="#about">介绍</a></li>
         <li><a href="#skills">技能</a></li>
         <li><a href="#projects">项目</a></li>
+        <li><a href="#process">过程</a></li>
         <li><a href="#contact">联系</a></li>
       </ul>
       <button id="theme-toggle" type="button" class="btn" aria-pressed="false">切换深色</button>
@@ -48,6 +49,18 @@
       <div class="filters" id="filters" role="group" aria-label="项目分类筛选"></div>
       <p class="count" id="project-count" aria-live="polite"></p>
       <ul class="cards" id="project-list"></ul>
+    </section>
+
+    <section id="process" class="section">
+      <h2>这个页面是怎么做出来的</h2>
+      <p class="hint">页面借助 AI 生成，但每一处改动都由我在浏览器里验证过。这里如实写下分工。</p>
+      <ol class="log">
+        <li><strong>先定规格，再动手</strong>：我写清六类信息——目标、环境、文件位置、功能范围、约束、验收方式，才让 AI 开始写。</li>
+        <li><strong>AI 出第一版</strong>：页面结构、样式、数据渲染与分类筛选，一次生成。</li>
+        <li><strong>我验证并挑错</strong>：双击 index.html 打开时项目列表是空的，控制台报 origin 'null' 被 CORS 拦截；换成 python -m http.server 才正常，这条已写进 README。</li>
+        <li><strong>AI 改，我复核</strong>：主题选择用 try/catch 包住 localStorage；360px 下卡片底部的信息行不换行会把整页撑宽，是我量了 scrollWidth 才发现的。</li>
+      </ol>
+      <p class="hint">完整记录见仓库 docs/AI协作记录.md 与 docs/测试记录.md。</p>
     </section>
 
     <section id="contact" class="section">
