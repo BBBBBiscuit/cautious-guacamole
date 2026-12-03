@@ -1,4 +1,4 @@
-﻿# 杨琦 · 个人项目主页
+# 杨琦 · 个人项目主页
 
 深蓝实验室电控组第二轮考核 · 前端方向的个人网站项目（F3），同时也是 G1—G3 与方向题共用的同一个仓库。
 
@@ -32,13 +32,16 @@
 
 ## 启动方式
 
-在 `site/` 目录下执行：
+**必须先在 `site/` 子目录里执行**，不要在仓库根目录执行（否则服务根目录变成仓库根，`/data/projects.json` 会 404）：
 
 ```powershell
+cd site
 python -m http.server 8000
 ```
 
 然后浏览器访问 <http://localhost:8000>。
+
+如果 8000 端口已被占用，换一个端口即可：`python -m http.server 8001`，访问地址相应改为 <http://localhost:8001>。
 
 > 不要直接双击 `index.html`。`file://` 协议下页面 origin 为 `null`，浏览器会拦截 `fetch('./data/projects.json')`，项目列表将无法渲染。
 
